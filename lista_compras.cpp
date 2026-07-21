@@ -75,29 +75,29 @@ unsigned long long criarChaveCliente(
 )
 {
     unsigned long long chave;
-    int i;
+    int indiceCaractere;
 
     chave = 0;
-    i = 0;
+    indiceCaractere = 0;
 
     while (
-        codigoCliente[i] != '\0' &&
-        i < 8
+        codigoCliente[indiceCaractere] != '\0' &&
+        indiceCaractere < 8
     )
     {
         chave = chave << 8;
 
         chave = chave |
-            (unsigned char) codigoCliente[i];
+            (unsigned char) codigoCliente[indiceCaractere];
 
-        i++;
+        indiceCaractere++;
     }
 
     /*
      * Inclui o tamanho para evitar que códigos de tamanhos
      * diferentes produzam a mesma representação.
      */
-    chave = chave ^ (unsigned long long) i;
+    chave = chave ^ (unsigned long long) indiceCaractere;
 
     return chave;
 }
@@ -123,7 +123,8 @@ void inicializarListaCompras(ListaCompras *base)
 
 void liberarListaCompras(ListaCompras *base)
 {
-    int i;
+    int indiceCliente;
+    int indiceProduto;
 
     if (base == NULL)
     {
@@ -134,24 +135,24 @@ void liberarListaCompras(ListaCompras *base)
      * Libera os códigos dos clientes.
      */
     for (
-        i = 0;
-        i < (int) base->clientes.size();
-        i++
+        indiceCliente = 0;
+        indiceCliente < (int) base->clientes.size();
+        indiceCliente++
     )
     {
-        free(base->clientes[i]);
+        free(base->clientes[indiceCliente]);
     }
 
     /*
      * Libera os nomes dos produtos.
      */
     for (
-        i = 0;
-        i < (int) base->nomesProdutos.size();
-        i++
+        indiceProduto = 0;
+        indiceProduto < (int) base->nomesProdutos.size();
+        indiceProduto++
     )
     {
-        free(base->nomesProdutos[i]);
+        free(base->nomesProdutos[indiceProduto]);
     }
 
     base->clientes.clear();
@@ -246,11 +247,12 @@ int carregarBase(
         if (
             sscanf(
                 linha,
-                "%d;%29[^;];%d;%299[^\r\n]",
+                "%d,%29[^,],%d,%299[^\r\n]",
                 &dataCompra,
                 codigoCliente,
                 &codigoProduto,
                 nomeProduto
+                
             ) != 4
         )
         {
@@ -378,7 +380,7 @@ int carregarBase(
         if (
             sscanf(
                 linha,
-                "%d;%29[^;];%d;%299[^\r\n]",
+                "%d,%29[^,],%d,%299[^\r\n]",
                 &dataCompra,
                 codigoCliente,
                 &codigoProduto,

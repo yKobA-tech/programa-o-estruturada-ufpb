@@ -21,7 +21,7 @@ int main(void)
     if (
         carregarBase(
             &base,
-            "dados/dados_venda_cluster_0.csv"
+            "dados/dados_venda_cluster_12.csv"
         ) == 0
     )
     {
@@ -115,6 +115,38 @@ int main(void)
         base.clientes[2],
         5
     );
+
+    char codigoCliente[30];
+    int quantidade;
+
+    printf("\n");
+    printf("=====================================\n");
+    printf(" CONSULTA MANUAL DE RECOMENDACOES\n");
+    printf("=====================================\n");
+
+    while (1)
+    {
+        printf("\nDigite o codigo do cliente (0 para sair): ");
+        scanf("%29s", codigoCliente);
+
+        if (strcmp(codigoCliente, "0") == 0)
+        {
+            break;
+        }
+
+        printf("Quantidade de recomendacoes: ");
+        scanf("%d", &quantidade);
+
+        printf("\n");
+
+        recomendarPorCodigoCliente(
+            &recomendacao,
+            &base,
+            &similaridade,
+            codigoCliente,
+            quantidade
+        );
+    }
 
     /*
      * Liberação na ordem inversa da inicialização.

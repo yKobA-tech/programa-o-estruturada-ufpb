@@ -320,8 +320,8 @@ void ordenarRanking(
     Recomendacao *recomendacao
 )
 {
-    int i;
-    int j;
+    int indiceAtual;
+    int indiceBusca;
     int indiceMenor;
 
     RegistroRanking auxiliar;
@@ -337,35 +337,35 @@ void ordenarRanking(
     /*
      * Selection Sort.
      *
-     * Para cada posição i, procuramos o menor elemento
-     * existente entre i e o final do vetor.
+     * Para cada posição atual, procuramos o menor elemento
+     * existente entre indiceatual e o final do vetor.
      */
     for (
-        i = 0;
-        i < recomendacao->quantidadeProdutos - 1;
-        i++
+        indiceAtual = 0;
+        indiceAtual < recomendacao->quantidadeProdutos - 1;
+        indiceAtual++
     )
     {
-        indiceMenor = i;
+        indiceMenor = indiceAtual;
 
         for (
-            j = i + 1;
-            j < recomendacao->quantidadeProdutos;
-            j++
+            indiceBusca = indiceAtual + 1;
+            indiceBusca < recomendacao->quantidadeProdutos;
+            indiceBusca++
         )
         {
             if (
-                recomendacao->ranking[j].valorRanking
+                recomendacao->ranking[indiceBusca].valorRanking
                 <
                 recomendacao
                     ->ranking[indiceMenor]
                     .valorRanking
             )
             {
-                indiceMenor = j;
+                indiceMenor = indiceBusca;
             }
             else if (
-                recomendacao->ranking[j].valorRanking
+                recomendacao->ranking[indiceBusca].valorRanking
                 ==
                 recomendacao
                     ->ranking[indiceMenor]
@@ -379,7 +379,7 @@ void ordenarRanking(
                  */
                 if (
                     recomendacao
-                        ->ranking[j]
+                        ->ranking[indiceBusca]
                         .indiceProduto
                     <
                     recomendacao
@@ -387,17 +387,17 @@ void ordenarRanking(
                         .indiceProduto
                 )
                 {
-                    indiceMenor = j;
+                    indiceMenor = indiceBusca;
                 }
             }
         }
 
-        if (indiceMenor != i)
+        if (indiceMenor != indiceAtual)
         {
             auxiliar =
-                recomendacao->ranking[i];
+                recomendacao->ranking[indiceAtual];
 
-            recomendacao->ranking[i] =
+            recomendacao->ranking[indiceAtual] =
                 recomendacao->ranking[indiceMenor];
 
             recomendacao->ranking[indiceMenor] =
